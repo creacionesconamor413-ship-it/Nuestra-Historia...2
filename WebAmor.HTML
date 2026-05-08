@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para alguien especial</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #ffe4e1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Arial', sans-serif;
+        }
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+        }
+        h1 { color: #d81b60; }
+        .btn-si {
+            background-color: #ff4081;
+            color: white;
+            border: none;
+            padding: 10px 30px;
+            border-radius: 50px;
+            font-weight: bold;
+        }
+        .btn-no {
+            border-radius: 50px;
+            padding: 10px 30px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="paso1">
+        <h1>¡Hola! ❤️</h1>
+        <p>Antes de empezar, dime tu nombre:</p>
+        <input type="text" id="nombre" class="form-control mb-3 text-center" placeholder="Tu nombre aquí">
+        <button class="btn btn-primary" onclick="siguientePaso()">Entrar</button>
+    </div>
+
+    <div class="container" id="paso2" style="display: none;">
+        <h1 id="titulo-personalizado"></h1>
+        <p class="fs-4">¿Quieres ser parte de mi vida y escribir una historia de amor juntos?</p>
+        <div class="d-flex justify-content-center gap-3 mt-4">
+            <button class="btn-si" onclick="respuesta('si')">¡Sí, quiero!</button>
+            <button id="btn-no" class="btn btn-outline-danger btn-no" onmouseover="escapar()">No</button>
+        </div>
+    </div>
+
+    <script>
+        let nombre = "";
+
+        function siguientePaso() {
+            nombre = document.getElementById('nombre').value;
+            if(nombre.trim() === "") return alert("Por favor escribe tu nombre");
+            
+            document.getElementById('paso1').style.display = 'none';
+            document.getElementById('paso2').style.display = 'block';
+            document.getElementById('titulo-personalizado').innerText = "Para " + nombre + "...";
+        }
+
+        function respuesta(v) {
+            if(v === 'si') {
+                alert("Has hecho mi mundo mucho más brillante hoy. ✨❤️");
+            }
+        }
+
+        function escapar() {
+            const btn = document.getElementById('btn-no');
+            const x = Math.random() * (window.innerWidth - btn.clientWidth);
+            const y = Math.random() * (window.innerHeight - btn.clientHeight);
+            btn.style.position = 'absolute';
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+        }
+    </script>
+</body>
+</html>
